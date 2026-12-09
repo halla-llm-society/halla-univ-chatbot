@@ -40,16 +40,16 @@ public class InquiryTtlIndexInitializer {
 	@EventListener(ApplicationReadyEvent.class)
 	public void createTtlIndex() {
 		try {
-			mongoTemplate.indexOps(Inquiry.class).ensureIndex(
+			mongoTemplate.indexOps(Inquiry.class).createIndex(
 				new Index()
 					.on("created_at", Sort.Direction.ASC)
 					.expire(RETENTION)
 					.named("created_at_ttl")
 			);
 			log.info("[Inquiry] TTL 인덱스 확인 완료 ({}일 뒤 자동 삭제)", RETENTION.toDays());
-		} catch (Exception e) {
+		} catch (Exception exception) {
 			// 인덱스 생성 실패로 앱 전체가 죽지 않도록 로그만 남김
-			log.error("[Inquiry] TTL 인덱스 생성 실패: {}", e.getMessage(), e);
+			log.error("[Inquiry] TTL 인덱스 생성 실패: {}", exception.getMessage(), exception);
 		}
 	}
 }

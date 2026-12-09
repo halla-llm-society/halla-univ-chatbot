@@ -66,7 +66,7 @@ public record InquiryRequest(
 			byte[] decoded;
 			try {
 				decoded = Base64.getDecoder().decode(data);
-			} catch (IllegalArgumentException e) {
+			} catch (IllegalArgumentException exception) {
 				throw new IllegalArgumentException("첨부 이미지 데이터가 올바르지 않습니다.");
 			}
 			if (decoded.length > MAX_ATTACHMENT_BYTES) {

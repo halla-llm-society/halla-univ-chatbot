@@ -57,8 +57,8 @@ public class InquiryController {
 	 * 첨부 이미지 디코딩/크기 검사 실패는 500이 아니라 400으로 응답
 	 */
 	@ExceptionHandler(IllegalArgumentException.class)
-	public ResponseEntity<Response<Void>> handleInvalidAttachment(IllegalArgumentException e) {
-		log.warn("[Inquiry] 잘못된 첨부 이미지: {}", e.getMessage());
+	public ResponseEntity<Response<Void>> handleInvalidAttachment(IllegalArgumentException exception) {
+		log.warn("[Inquiry] 잘못된 첨부 이미지: {}", exception.getMessage());
 		return ResponseEntity
 			.status(GlobalErrorCode.INVALID_INPUT_VALUE.getStatus())
 			.body(Response.fail(GlobalErrorCode.INVALID_INPUT_VALUE));
