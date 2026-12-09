@@ -7,6 +7,7 @@ from . import surveys
 from . import stats
 from . import metrics
 from . import database
+from . import inquiries
 
 router = APIRouter()
 
@@ -49,5 +50,12 @@ router.include_router(
     database.router,
     prefix="/api",
     tags=["Database"],
+    dependencies=[Depends(get_current_admin)]
+)
+
+router.include_router(
+    inquiries.router,
+    prefix="/api",
+    tags=["Inquiries"],
     dependencies=[Depends(get_current_admin)]
 )

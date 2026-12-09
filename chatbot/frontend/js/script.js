@@ -34,6 +34,7 @@ window.addEventListener('DOMContentLoaded', () => {
     
     setModal();
     setLangDropdown();
+    setInquiry();
    
 
     setBaseURL();

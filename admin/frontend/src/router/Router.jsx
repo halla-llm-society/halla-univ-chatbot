@@ -4,6 +4,7 @@ import UserQueryDataAnalysis from '../pages/UserQueryDataAnalysis';
 import UserStatistics from '../pages/UserStatistics';
 import TrafficInquiry from '../pages/TrafficInquiry';
 import UsageCostInquiry from '../pages/UsageCostInquiry';
+import InquiryList from '../pages/InquiryList';
 
 // --- 새로 추가 ---
 import LoginPage from '../pages/Login';
@@ -27,6 +28,7 @@ const router = createBrowserRouter([
       { path: 'statistics', element: <UserStatistics /> },
       { path: 'traffic', element: <TrafficInquiry /> },
       { path: 'cost', element: <UsageCostInquiry /> },
+      { path: 'inquiries', element: <InquiryList /> },
     ],
   },
 ], 

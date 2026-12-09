@@ -1243,3 +1243,296 @@ body {
   }
 }
 /********** 30. 퀵버튼 **********/
+
+
+/********** 31. 문의하기 **********/
+#inquiry-help {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px 0;
+  font-size: 12px;
+  color: #777;
+  background-color: #fafafa;
+}
+
+#inquiry-open-btn {
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border: none;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: #302b6c;
+  background: transparent;
+  cursor: pointer;
+}
+
+#inquiry-open-btn:hover {
+  color: #00ade6;
+}
+
+#inquiry-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  background-color: #fafafa;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.3s ease, visibility 0.3s ease;
+}
+
+#inquiry-panel.open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.inquiry-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 15px;
+  color: white;
+  background-color: #302b6c;
+  user-select: none;
+}
+
+.inquiry-back {
+  padding: 0;
+  border: none;
+  font-size: 22px;
+  line-height: 1;
+  color: white;
+  background: transparent;
+  cursor: pointer;
+}
+
+.inquiry-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  overflow-y: auto;
+  font-size: 13px;
+}
+
+.inquiry-body > label {
+  margin-top: 8px;
+  font-weight: 600;
+  color: #302b6c;
+}
+
+.inquiry-body input,
+.inquiry-body select,
+.inquiry-body textarea {
+  padding: 10px;
+  border: 2px solid rgba(204, 204, 204, 0.4);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 13px;
+  background-color: white;
+  box-sizing: border-box;
+}
+
+.inquiry-body textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.inquiry-body input:focus,
+.inquiry-body select:focus,
+.inquiry-body textarea:focus {
+  outline: none;
+  border-color: #302b6c;
+}
+
+.inquiry-desc {
+  margin: 4px 0;
+  font-size: 12px;
+  color: #777;
+}
+
+.inquiry-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px;
+  border: 2px dashed rgba(48, 43, 108, 0.3);
+  border-radius: 12px;
+  color: #302b6c;
+  background-color: #f4f3fb;
+  cursor: pointer;
+}
+
+.inquiry-upload small {
+  color: #777;
+}
+
+.inquiry-upload input {
+  display: none;
+}
+
+.inquiry-file {
+  padding: 8px 10px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  background-color: white;
+}
+
+#inquiry-file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inquiry-file-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.inquiry-file-header small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inquiry-file-header button {
+  border: none;
+  font-size: 18px;
+  color: #999;
+  background: transparent;
+  cursor: pointer;
+}
+
+.inquiry-file-header button:hover {
+  color: #e30000;
+}
+
+.inquiry-file img {
+  display: block;
+  max-width: 100%;
+  max-height: 160px;
+  margin-top: 6px;
+  border-radius: 8px;
+}
+
+.inquiry-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.inquiry-actions button {
+  flex: 1;
+}
+
+.inquiry-cancel,
+.inquiry-primary {
+  padding: 11px;
+  border: none;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.inquiry-cancel {
+  color: #333;
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.inquiry-cancel:hover {
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.inquiry-primary {
+  color: white;
+  background-color: #302b6c;
+}
+
+.inquiry-primary:hover {
+  background-color: #4d3fa5;
+}
+
+.inquiry-primary:disabled {
+  background-color: #9a97b8;
+  cursor: wait;
+}
+
+.inquiry-complete {
+  align-items: center;
+  text-align: center;
+}
+
+.inquiry-complete h2 {
+  margin: 6px 0 0;
+  font-size: 17px;
+  color: #302b6c;
+}
+
+.inquiry-success {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-top: 12px;
+  border-radius: 50%;
+  font-size: 30px;
+  color: white;
+  background-color: #00ade6;
+}
+
+.inquiry-card,
+.inquiry-process {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.inquiry-card {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background-color: white;
+}
+
+.inquiry-card small,
+.inquiry-process small {
+  color: #777;
+}
+
+.inquiry-process {
+  color: #302b6c;
+  background-color: #f4f3fb;
+}
+
+.inquiry-process p {
+  margin: 0;
+}
+
+.inquiry-complete .inquiry-primary {
+  width: 100%;
+  margin-top: 6px;
+}
+
+@media (max-width: 768px) {
+  .inquiry-header {
+    padding: 10px 12px;
+    height: 40px;
+    font-size: 12px;
+  }
+}
+/********** 31. 문의하기 **********/
