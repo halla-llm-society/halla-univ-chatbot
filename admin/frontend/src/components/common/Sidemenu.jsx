@@ -97,6 +97,11 @@ const Sidemenu = ({ isExpanded, onToggle, curEnv }) => {
               <span className={styles.text}>사용 비용 조회</span>
             </NavLink>
           </li>
+          <li>
+            <NavLink to="/inquiries" className={({isActive}) => isActive ? styles.active : ''}>
+              <span className={styles.text}>문의사항 확인</span>
+            </NavLink>
+          </li>
         </ul>
       </nav>
 

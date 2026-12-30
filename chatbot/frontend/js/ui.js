@@ -122,6 +122,7 @@ const setLangDropdown = () => {
                 sendDefaultMessage();
                 setModal();
                 setUserInputPlaceHolder();
+                setInquiryHelpText();
             }
         });
     });
